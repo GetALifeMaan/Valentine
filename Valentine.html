@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+<style>
+    * { box-sizing: border-box; touch-action: manipulation; }
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(145deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+    .card {
+        background: white;
+        width: 90%;
+        max-width: 380px;
+        padding: 28px 22px;
+        border-radius: 22px;
+        text-align: center;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    }
+    h1 {
+        font-size: 1.8rem;
+        color: #d6336c;
+        margin-bottom: 26px;
+    }
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        position: relative;
+        height: 80px;
+    }
+    button {
+        padding: 14px 26px;
+        font-size: 1.1rem;
+        border-radius: 30px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    #yesBtn {
+        background: #ff4d6d;
+        color: white;
+        z-index: 2;
+    }
+    #noBtn {
+        background: #adb5bd;
+        color: #333;
+        position: absolute;
+        left: 50%;
+        transform: translateX(80px);
+    }
+    .hidden { display: none; }
+    .result img {
+        width: 100%;
+        max-width: 280px;
+        margin-top: 18px;
+        border-radius: 18px;
+    }
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        font-size: 26px;
+        animation: floatUp 3s linear forwards;
+        pointer-events: none;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-100vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="questionCard">
+    <h1>Will you be my Valentine? 💖</h1>
+    <div class="buttons">
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 🙄</button>
+    </div>
+</div>
+
+<div class="card hidden result" id="yesCard">
+    <h1>You chose LOVE 💘</h1>
+    <p>You are my today, my tomorrow, and my forever.</p>
+    <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="Love">
+</div>
+
+<div class="card hidden result" id="noCard">
+    <h1>You are my Valentine 😼🔫</h1>
+    <p>No more questions.</p>
+    <img src="https://c.tenor.com/dhuQV_msfiUAAAAd/tenor.gif" alt="Cat meme">
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const questionCard = document.getElementById("questionCard");
+    const yesCard = document.getElementById("yesCard");
+    const noCard = document.getElementById("noCard");
+
+    let noCount = 0;
+
+    function moveNoButton() {
+        noCount++;
+        if (noCount >= 10) {
+            questionCard.classList.add("hidden");
+            noCard.classList.remove("hidden");
+            return;
+        }
+
+        const card = questionCard.getBoundingClientRect();
+        const x = Math.random() * (card.width - 100);
+        const y = Math.random() * 40;
+
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+    }
+
+    noBtn.addEventListener("touchstart", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+        questionCard.classList.add("hidden");
+        yesCard.classList.remove("hidden");
+        startHearts();
+    });
+
+    function startHearts() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }, 250);
+    }
+</script>
+
+</body>
+</html>
